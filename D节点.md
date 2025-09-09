@@ -1,10 +1,10 @@
-export HCCL_IF_IP=141.61.39.129
+export HCCL_IF_IP=
 export GLOO_SOCKET_IFNAME="enp48s3u1u1"
 export TP_SOCKET_IFNAME="enp48s3u1u1"
 export HCCL_SOCKET_IFNAME="enp48s3u1u1"
-export DISAGGREGATED_PREFILL_RANK_TABLE_PATH=/home/r00934900/ranktable.json
+export DISAGGREGATED_PREFILL_RANK_TABLE_PATH=
 
-export PYTHONPATH=/mnt/nfs/r00934900/dp_vllm/vllm-ascend:/mnt/nfs/r00934900/dp_vllm/vllm:${PYTHONPATH} 
+export PYTHONPATH=:${PYTHONPATH} 
 export VLLM_LLMDD_ABORT_REQUEST_TIMEOUT=600
 
 export OMP_PROC_BIND=false
@@ -22,7 +22,7 @@ export VLLM_DP_SIZE_LOCAL=$7
 export HCCL_BUFFSIZE=1024
 export TASK_QUEUE_ENABLE=1
 
-export  VLLM_TORCH_PROFILER_DIR="/home/r00934900/vllm_profile"
+export  VLLM_TORCH_PROFILER_DIR=""
 export VLLM_USE_V1=1
 export VLLM_ASCEND_ENABLE_FLASHCOMM=1
 export VLLM_ASCEND_EXTERNAL_DP_LB_ENABLED=1
@@ -59,4 +59,4 @@ vllm serve /mnt/nfs/levis/DeepSeek-R1_w8a8_vllm \
       "kv_connector_module_path": "vllm_ascend.distributed.llmdatadist_c_mgr_connector"
     }' \
     --additional-config \
-    '{"ascend_scheduler_config":{"enabled":true}, "torchair_graph_config":{"enabled":true,"enable_kv_nz":false,"enable_multistream_mla":true,"enable_multistream_moe":true,"graph_batch_sizes":[28], "enable_super_kernel":false, "use_cached_graph":true},"enable_weight_nz_layout":false, "expert_tensor_parallel_size":1,"dynamic_eplb":true, "num_iterations_eplb_update":400,"gate_eplb":false, "num_wait_worker_iterations":64,"expert_map_path":"/mnt/nfs/r00934900/expert_map32.json"}' > "output.log"
+    '{"ascend_scheduler_config":{"enabled":true}, "torchair_graph_config":{"enabled":true,"enable_kv_nz":false,"enable_multistream_mla":true,"enable_multistream_moe":true,"graph_batch_sizes":[28], "enable_super_kernel":false, "use_cached_graph":true},"enable_weight_nz_layout":false, "expert_tensor_parallel_size":1,"dynamic_eplb":true, "num_iterations_eplb_update":400,"gate_eplb":false, "num_wait_worker_iterations":64,"expert_map_path":""}' > "output.log"
