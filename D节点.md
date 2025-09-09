@@ -12,7 +12,6 @@ export OMP_NUM_THREADS=10
 export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
 export LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libjemalloc.so.2 $LD_PRELOAD
 
-# export VLLM_LOGGING_LEVEL="debug"
 export VLLM_DP_SIZE=$1
 export VLLM_DP_MASTER_IP=$2
 export VLLM_DP_MASTER_PORT=$3
